@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TrayLoom</AssemblyName>
+    <Version>1.0.0</Version>
+    <Company>Beonyst</Company>
+    <Description>Notification area panel for Windows 11</Description>
+    <RepositoryUrl>https://github.com/Beonyst/TrayLoom</RepositoryUrl>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>loom.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj"/>
+    <ProjectReference Include="../Windows/Windows.csproj"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build TrayLoom.sln -c Release
+      - run: dotnet test Tests -c Release --no-build
+      - name: Build installer and archive
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $compiler)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE) { throw "Inno Setup unavailable" }
+          }
+          ./installer/build.ps1 -Iscc $compiler
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrayLoom-x64
+          path: |
+            dist/TrayLoom-Setup-x64.exe
+            dist/TrayLoom-x64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

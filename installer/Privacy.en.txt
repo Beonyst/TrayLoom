@@ -1,0 +1,7 @@
+TrayLoom installs for the current user. Quit any running copy before installing or updating.
+
+TrayLoom collects no telemetry and makes no network requests. It uses UI Automation to read the names and help text of accessible tray buttons. You can turn this off in Settings. Other apps you open follow their own privacy policies.
+
+Profiles, rules, shortcut names and paths are stored in %APPDATA%\TrayLoom. Error logs may contain file paths. Diagnostic reports are saved only on request. Check settings and logs before sharing them.
+
+Starting at sign-in is optional. Uninstalling leaves settings and logs in your Windows profile.
