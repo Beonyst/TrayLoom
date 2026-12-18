@@ -21,8 +21,10 @@ try {
     Copy-Item "$runtimePath\LICENSE.TXT" "$app\DOTNET-LICENSE.txt"
     Copy-Item "$runtimePath\THIRD-PARTY-NOTICES.TXT" $app
     Copy-Item "$packages\microsoft.windowsdesktop.app.runtime.win-x64\$Runtime\LICENSE" "$app\WINDOWSDESKTOP-LICENSE.txt"
-    Copy-Item README.md,installer/Privacy.*.txt $app
-    if (Test-Path LICENSE) { Copy-Item LICENSE $app }
+    Copy-Item README.md $app
+    Copy-Item LICENSE.md,CONTRIBUTING.md,CODE_OF_CONDUCT.md,SECURITY.md,CHECKS.md $app
+    Copy-Item docs/guide.ru.md -Destination (New-Item -ItemType Directory -Path "$app/docs").FullName
+    Copy-Item installer/Privacy.*.txt -Destination (New-Item -ItemType Directory -Path "$app/installer").FullName
     & $compiler /Q installer/TrayLoom.iss
     if ($LASTEXITCODE) { throw 'Inno Setup compilation failed' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
