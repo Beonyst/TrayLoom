@@ -4,4 +4,4 @@ TrayLoom collects no telemetry and makes no network requests. It uses UI Automat
 
 Profiles, rules, shortcut names and paths are stored in %APPDATA%\TrayLoom. Error logs may contain file paths. Diagnostic reports are saved only on request. Check settings and logs before sharing them.
 
-Starting at sign-in is optional. Uninstalling leaves settings and logs in your Windows profile.
+By default, the wizard adds TrayLoom to the current user’s startup apps. Clear the checkbox in the wizard or disable Start at sign-in in Settings. Uninstalling leaves settings and logs in your Windows profile.

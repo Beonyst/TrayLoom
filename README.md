@@ -30,7 +30,9 @@ Get-FileHash .\TrayLoom-Setup-x64.exe -Algorithm SHA256
 3. Оставьте предложенную папку `%LOCALAPPDATA%\Programs\TrayLoom` и нажмите **Установить**. Программа появится в меню «Пуск».
 4. Чтобы переключить интерфейс на английский, выберите **Настройки → Язык / Language → English → Сохранить**. Чтобы вернуться к русскому, выберите **Settings → Язык / Language → Русский → Save**.
 
-Для удаления завершите программу и откройте **Параметры → Приложения → Установленные приложения → TrayLoom**. Профили, настройки и журналы в `%APPDATA%\TrayLoom` сохраняются.
+При первой установке флажок **Запускать TrayLoom в трее при входе в Windows** включён. После перезагрузки войдите в свою учётную запись. TrayLoom загрузит последний профиль и появится в трее без открытия панели. Изменить выбор можно в **Настройки → Запуск при входе**. Автозапуск относится только к TrayLoom.
+
+Для удаления завершите программу и откройте **Параметры → Приложения → Установленные приложения → TrayLoom**. Мастер удалит запись автозапуска этой копии. Профили, настройки и журналы в `%APPDATA%\TrayLoom` сохраняются.
 
 ## Использование
 
@@ -118,7 +120,9 @@ Get-FileHash .\TrayLoom-Setup-x64.exe -Algorithm SHA256
 3. Keep the suggested folder `%LOCALAPPDATA%\Programs\TrayLoom` and select **Install**. The app will appear in the Start menu.
 4. To switch the interface to English, select **Настройки → Язык / Language → English → Сохранить**. To switch back to Russian, choose **Settings → Язык / Language → Русский → Save**.
 
-To uninstall, quit the app and open **Settings → Apps → Installed apps → TrayLoom**. Profiles, settings and logs remain in `%APPDATA%\TrayLoom`.
+On first install, **Start TrayLoom in the notification area when I sign in to Windows** is selected by default. After restarting, sign in to your account. TrayLoom will load your last profile and appear in the tray without opening the panel. Change this in **Settings → Start at sign-in**. Only TrayLoom starts automatically.
+
+To uninstall, quit the app and open **Settings → Apps → Installed apps → TrayLoom**. The uninstaller removes this copy’s startup entry. Profiles, settings and logs remain in `%APPDATA%\TrayLoom`.
 
 ## Usage
 

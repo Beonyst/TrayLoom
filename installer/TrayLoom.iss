@@ -1,4 +1,4 @@
-#define AppVersion GetVersionNumbersString("..\dist\TrayLoom\TrayLoom.exe")
+﻿#define AppVersion GetVersionNumbersString("..\dist\TrayLoom\TrayLoom.exe")
 [Setup]
 AppId={{36F3F05D-6C3B-4B5F-9B9D-4288ED04F68B}
 AppName=TrayLoom
@@ -25,13 +25,23 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 SetupLogging=yes
+UsePreviousTasks=no
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "Privacy.en.txt"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"; InfoBeforeFile: "Privacy.ru.txt"
 
+[CustomMessages]
+english.StartAtLogin=Start TrayLoom in the notification area when I sign in to Windows
+russian.StartAtLogin=Запускать TrayLoom в трее при входе в Windows
+
 [Tasks]
+Name: "autostart"; Description: "{cm:StartAtLogin}"; Check: DefaultStartAtLogin
+Name: "autostart"; Description: "{cm:StartAtLogin}"; Flags: unchecked; Check: not DefaultStartAtLogin
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "TrayLoom"; ValueData: """{app}\TrayLoom.exe"" --quiet"; Tasks: autostart
 
 [Files]
 Source: "..\dist\TrayLoom\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -44,14 +54,37 @@ Name: "{userdesktop}\TrayLoom"; Filename: "{app}\TrayLoom.exe"; Tasks: desktopic
 Filename: "{app}\TrayLoom.exe"; Description: "{cm:LaunchProgram,TrayLoom}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-procedure CurUninstallStepChanged(Step: TUninstallStep);
+const
+  RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+
+function DefaultStartAtLogin: Boolean;
+begin
+  { Read the current app preference rather than a stale wizard selection. }
+  Result := (GetPreviousData('LoginTask', '') = '') or
+    RegValueExists(HKCU, RunKey, 'TrayLoom');
+end;
+
+procedure RegisterPreviousData(PreviousDataKey: Integer);
+begin
+  SetPreviousData(PreviousDataKey, 'LoginTask', '1');
+end;
+
+procedure RemoveOwnStartup;
 var
   Command: String;
-  Key: String;
 begin
-  if Step <> usPostUninstall then Exit;
-  Key := 'Software\Microsoft\Windows\CurrentVersion\Run';
-  if RegQueryStringValue(HKCU, Key, 'TrayLoom', Command) then
+  if RegQueryStringValue(HKCU, RunKey, 'TrayLoom', Command) then
     if CompareText(Command, '"' + ExpandConstant('{app}\TrayLoom.exe') + '" --quiet') = 0 then
-      RegDeleteValue(HKCU, Key, 'TrayLoom');
+      RegDeleteValue(HKCU, RunKey, 'TrayLoom');
+end;
+
+procedure CurStepChanged(Step: TSetupStep);
+begin
+  if (Step = ssPostInstall) and not WizardIsTaskSelected('autostart') then
+    RemoveOwnStartup;
+end;
+
+procedure CurUninstallStepChanged(Step: TUninstallStep);
+begin
+  if Step = usPostUninstall then RemoveOwnStartup;
 end;

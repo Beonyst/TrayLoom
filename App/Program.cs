@@ -31,7 +31,12 @@ static class Program
     static void Main(string[] args)
     {
         using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, args.Contains("--self-test") ? "TrayLoom.Test." + Environment.ProcessId : @"Local\TrayLoom.Show.1", out var first);
-        if (!first) { signal.Set(); return; }
+        bool quiet = args.Contains("--quiet");
+        if (!first)
+        {
+            if (!quiet) signal.Set();
+            return;
+        }
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         try
         {
@@ -63,7 +68,7 @@ static class Program
 #endif
             if (args.Contains("--self-test")) app.Dispatcher.BeginInvoke(() => panel.Smoke(Path.Combine(Folder, "result.txt")));
             // Start the first UIA refresh only after WPF installs its synchronization context.
-            else if (!args.Contains("--quiet") || !panel.Ready) app.Dispatcher.BeginInvoke(panel.Reveal);
+            else if (!quiet) app.Dispatcher.BeginInvoke(panel.Reveal);
             app.Run();
             listener.Unregister(null);
         }
