@@ -6,7 +6,7 @@
 
 [![Последний релиз](https://img.shields.io/github/v/release/Beonyst/TrayLoom)](https://github.com/Beonyst/TrayLoom/releases/latest)
 [![Windows x64](https://github.com/Beonyst/TrayLoom/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Beonyst/TrayLoom/actions/workflows/windows.yml)
-[![Лицензия MIT](https://img.shields.io/github/license/Beonyst/TrayLoom)](LICENSE.md#russian)
+[![Лицензия MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE.md#russian)
 [![Windows 11](https://img.shields.io/badge/Windows_11-x64-0078D4)](https://github.com/Beonyst/TrayLoom/releases/latest)
 
 ## Описание
@@ -82,7 +82,7 @@ dotnet test Tests -c Release --no-build
 
 ## Лицензия и участие
 
-TrayLoom распространяется по [лицензии MIT](LICENSE.md#russian) без гарантий. На компоненты .NET распространяются их собственные лицензии.
+TrayLoom распространяется по [лицензии MITNC-1.0](LICENSE.md#russian) без гарантий. На компоненты .NET распространяются их собственные лицензии.
 
 [Участие в проекте](CONTRIBUTING.md#russian) · [Правила общения](CODE_OF_CONDUCT.md#russian) · [Сообщить об уязвимости](SECURITY.md#russian)
 
@@ -96,7 +96,7 @@ TrayLoom распространяется по [лицензии MIT](LICENSE.md
 
 [![Latest release](https://img.shields.io/github/v/release/Beonyst/TrayLoom)](https://github.com/Beonyst/TrayLoom/releases/latest)
 [![Windows x64](https://github.com/Beonyst/TrayLoom/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Beonyst/TrayLoom/actions/workflows/windows.yml)
-[![License MIT](https://img.shields.io/github/license/Beonyst/TrayLoom)](LICENSE.md#mit-license)
+[![License MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE.md#english)
 [![Windows 11](https://img.shields.io/badge/Windows_11-x64-0078D4)](https://github.com/Beonyst/TrayLoom/releases/latest)
 
 ## Description
@@ -172,6 +172,6 @@ The script creates a self-contained build, installer, ZIP and `SHA256SUMS.txt`. 
 
 ## License and community
 
-TrayLoom is distributed under the [MIT License](LICENSE.md#mit-license) without warranty. The .NET components are covered by their own licenses.
+TrayLoom is distributed under the [MITNC-1.0 License](LICENSE.md#english) without warranty. The .NET components are covered by their own licenses.
 
 [Contributing](CONTRIBUTING.md#english) · [Code of conduct](CODE_OF_CONDUCT.md#english) · [Report a vulnerability](SECURITY.md#english)
